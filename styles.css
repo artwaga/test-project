@@ -1,0 +1,162 @@
+/* =========================================
+   ОБЩИЕ НАСТРОЙКИ
+   ========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  min-height: 100vh;
+  overflow: hidden;
+
+  background-color: #1e1e1e;
+}
+
+
+/* =========================================
+   ИГРОВАЯ СЦЕНА
+   ========================================= */
+
+.game {
+  /* Размер игровой области */
+  --game-width: 1200px;
+  --game-height: 650px;
+
+  /* Позиция и размер главного героя */
+  --hero-left: 120px;
+  --hero-bottom: 110px;
+  --hero-width: 120px;
+
+  /* Позиция и размер препятствия */
+  --obstacle-left: 750px;
+  --obstacle-bottom: 110px;
+  --obstacle-width: 100px;
+
+  /* Позиция и размер поверхности */
+  --ground-left: 0px;
+  --ground-bottom: 0px;
+  --ground-width: 100%;
+  --ground-height: 130px;
+
+  position: relative;
+
+  width: min(var(--game-width), 100vw);
+  height: min(var(--game-height), 100vh);
+
+  overflow: hidden;
+  background-color: #87ceeb;
+}
+
+
+/* =========================================
+   ЗАДНИЙ ФОН
+   ========================================= */
+
+.game__background {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  z-index: 1;
+
+  /* Картинка не мешает нажимать на другие элементы */
+  pointer-events: none;
+  user-select: none;
+}
+
+
+/* =========================================
+   ПОВЕРХНОСТЬ ДЛЯ БЕГА
+   ========================================= */
+
+.game__ground {
+  position: absolute;
+
+  left: var(--ground-left);
+  bottom: var(--ground-bottom);
+
+  width: var(--ground-width);
+  height: var(--ground-height);
+
+  object-fit: cover;
+
+  z-index: 2;
+
+  pointer-events: none;
+  user-select: none;
+}
+
+
+/* =========================================
+   ГЛАВНЫЙ ГЕРОЙ
+   ========================================= */
+
+.game__hero {
+  position: absolute;
+
+  left: var(--hero-left);
+  bottom: var(--hero-bottom);
+
+  height: 300px;
+
+  z-index: 4;
+
+  user-select: none;
+}
+
+
+/* =========================================
+   ПРЕПЯТСТВИЕ
+   ========================================= */
+
+.game__obstacle {
+  position: absolute;
+
+  left: var(--obstacle-left);
+  bottom: var(--obstacle-bottom);
+
+  width: var(--obstacle-width);
+  height: auto;
+
+  z-index: 3;
+
+  user-select: none;
+}
+
+
+/* =========================================
+   АДАПТАЦИЯ ПОД НЕБОЛЬШИЕ ЭКРАНЫ
+   ========================================= */
+
+@media (max-width: 768px) {
+  .game {
+    --hero-left: 50px;
+    --hero-bottom: 85px;
+    --hero-width: 85px;
+
+    --obstacle-left: 70%;
+    --obstacle-bottom: 85px;
+    --obstacle-width: 70px;
+
+    --ground-height: 100px;
+
+    width: 100vw;
+    height: 100vh;
+  }
+}
